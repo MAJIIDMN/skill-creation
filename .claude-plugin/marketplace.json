@@ -1,0 +1,14 @@
+{
+  "name": "skill-creation",
+  "description": "A collection of Agent Skills built from the skill-creation template.",
+  "owner": {
+    "name": "MAJIIDMN"
+  },
+  "plugins": [
+    {
+      "name": "skill-creation",
+      "source": "./",
+      "description": "A collection of Agent Skills built from the skill-creation template."
+    }
+  ]
+}

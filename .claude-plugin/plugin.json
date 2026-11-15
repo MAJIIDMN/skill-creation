@@ -1,0 +1,16 @@
+{
+  "name": "skill-creation",
+  "version": "0.1.0",
+  "description": "A collection of Agent Skills built from the skill-creation template.",
+  "author": {
+    "name": "MAJIIDMN",
+    "url": "https://github.com/MAJIIDMN"
+  },
+  "homepage": "https://github.com/MAJIIDMN/skill-creation#readme",
+  "repository": "https://github.com/MAJIIDMN/skill-creation",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "skills"
+  ]
+}

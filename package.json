@@ -1,0 +1,48 @@
+{
+  "name": "skill-creation",
+  "version": "0.1.0",
+  "description": "Template repo for creating, validating, and publishing Agent Skills (SKILL.md) to GitHub and npm.",
+  "type": "module",
+  "bin": {
+    "skill-creation": "bin/install.mjs"
+  },
+  "files": [
+    "skills",
+    "bin",
+    ".claude-plugin"
+  ],
+  "scripts": {
+    "new": "node scripts/new-skill.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test",
+    "check": "node scripts/validate.mjs --strict && node --test",
+    "link": "node scripts/link.mjs",
+    "unlink": "node scripts/link.mjs --unlink",
+    "setup": "node scripts/setup.mjs",
+    "version": "node scripts/sync-version.mjs && git add .claude-plugin/plugin.json",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "claude-code",
+    "claude-skills",
+    "ai-agents"
+  ],
+  "author": "MAJIIDMN",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MAJIIDMN/skill-creation.git"
+  },
+  "homepage": "https://github.com/MAJIIDMN/skill-creation#readme",
+  "bugs": {
+    "url": "https://github.com/MAJIIDMN/skill-creation/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}
