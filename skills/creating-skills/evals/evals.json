@@ -1,0 +1,47 @@
+{
+  "skill_name": "creating-skills",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a skill for our team that writes release notes from merged PRs. We use GitHub, group notes into Features, Fixes and Breaking changes, and always link the PR number. Put it in this project.",
+      "expected_output": "A new skill folder in .claude/skills/ (or the project's skill folder) with valid frontmatter, a workflow for collecting merged PRs and grouping them, an output template, at least three eval scenarios, and a clean validator run.",
+      "assertions": [
+        "The skill folder name equals the name field and is lower-case kebab-case",
+        "The description is in the third person and contains a 'Use when' clause mentioning release notes",
+        "The body specifies the three groups and that each entry links its PR number",
+        "evals/evals.json exists with at least three scenarios",
+        "The agent ran the validator and reports it passed, or reports the remaining problems"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "can u make me a skill so the agent stops forgetting to run prettier and the tests before saying it's done",
+      "expected_output": "A short skill focused on a pre-completion checklist (format, lint, test), or a recommendation to use a hook for the mandatory part plus a skill that explains it, after asking at most one or two clarifying questions about the commands.",
+      "assertions": [
+        "The agent asks for or discovers the exact format and test commands instead of inventing them",
+        "The resulting SKILL.md contains the exact commands and a feedback loop to rerun until they pass",
+        "The agent mentions that a hook or CI check is the reliable way to enforce something that must always happen"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make one skill that handles everything about our backend: deployments, database migrations, on-call incident response, and code review.",
+      "expected_output": "The agent explains that this is several jobs, proposes one skill per job with names and a one-line purpose each, and asks which to build first instead of producing one large skill.",
+      "assertions": [
+        "The agent proposes separate skills rather than a single combined one",
+        "Each proposed skill has a kebab-case name",
+        "The agent asks the user to confirm before creating more than one skill"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Here's our skill, it never gets picked up. ---\nname: helper\ndescription: I can help you with invoices\n--- (the body explains invoice reconciliation steps)",
+      "expected_output": "A diagnosis that the vague name and first-person, trigger-free description prevent loading, with a rewritten name and a third-person description listing invoice-related triggers, leaving the working body largely unchanged.",
+      "assertions": [
+        "The agent identifies the description as the cause of the triggering problem",
+        "The new description is in the third person and includes a 'Use when' clause with invoice-related keywords",
+        "The agent suggests a more specific name than 'helper' and notes the folder must be renamed to match"
+      ]
+    }
+  ]
+}
