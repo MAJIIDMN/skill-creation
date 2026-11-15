@@ -1,0 +1,23 @@
+{
+  "skill_name": "{{SKILL_NAME}}",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "TODO: a realistic request for the most common case, phrased the way a user would type it",
+      "expected_output": "TODO: what a successful result looks like",
+      "assertions": ["TODO: a specific, checkable statement about the output"]
+    },
+    {
+      "id": 2,
+      "prompt": "TODO: the same kind of task phrased casually and with less detail",
+      "expected_output": "TODO",
+      "assertions": ["TODO"]
+    },
+    {
+      "id": 3,
+      "prompt": "TODO: an edge case, such as malformed input or an ambiguous request",
+      "expected_output": "TODO",
+      "assertions": ["TODO"]
+    }
+  ]
+}
