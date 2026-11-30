@@ -1,13 +1,11 @@
 #!/usr/bin/env node
-// Replaces the template identity (name, owner, repo URL) in every manifest and deletes the
-// files that only serve the template (TEMPLATE_ONLY_PATHS), including this script.
+// Replaces the template identity (name, owner, repo URL) in every manifest.
 // Run once after creating a new repo from this template.
 //   npm run setup -- --name my-skills --owner github-user --author "Full Name"
 
-import { existsSync, readdirSync, readFileSync, rmSync, rmdirSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { NAME_PATTERN, TEMPLATE_ONLY_PATHS, TEMPLATE_ONLY_SCRIPTS, TEMPLATE_PACKAGE } from './lib/skill.mjs';
+import { NAME_PATTERN } from './lib/skill.mjs';
 import { render } from './lib/template.mjs';
 
 const { values } = parseArgs({
@@ -30,10 +28,7 @@ if (values.help || !values.name || !values.owner) {
   --author <name>        Author name (default: same as --owner)
   --npm-name <package>   npm package name, may be scoped: @scope/name (default: --name)
   --description <text>   Short description of the skill collection
-  --readme               Overwrite README.md with templates/README.tmpl.md
-
-Setup deletes the template-only files (docs/, templates/, AGENTS.md, the authoring helper
-skill, the scaffolding scripts, ...). Commit or stash first if you want to look at them later.`);
+  --readme               Overwrite README.md with templates/README.tmpl.md`);
   process.exit(values.help ? 0 : 1);
 }
 
@@ -44,11 +39,6 @@ if (!NAME_PATTERN.test(name)) {
 }
 if (/^(claude|anthropics?|cc-plugin)(-|$)/.test(name)) {
   console.error('--name must not start with claude-, anthropic-, or cc-plugin- (reserved for official plugins).');
-  process.exit(1);
-}
-
-if (name === TEMPLATE_PACKAGE || values['npm-name'] === TEMPLATE_PACKAGE) {
-  console.error(`--name must differ from the template's own name (${TEMPLATE_PACKAGE}).`);
   process.exit(1);
 }
 
@@ -73,7 +63,6 @@ updateJson('package.json', (pkg) => {
   pkg.repository = { type: 'git', url: `git+${repoUrl}.git` };
   pkg.homepage = `${repoUrl}#readme`;
   pkg.bugs = { url: `${repoUrl}/issues` };
-  for (const script of TEMPLATE_ONLY_SCRIPTS) delete pkg.scripts?.[script];
 });
 
 updateJson('package-lock.json', (lock) => {
@@ -126,26 +115,6 @@ if (values.readme) {
     }),
   );
   console.log('overwritten README.md');
-}
-
-// The template's changelog describes the template, not the new collection.
-writeFileSync(
-  'CHANGELOG.md',
-  `# Changelog\n\nThe format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow\n[SemVer](https://semver.org/).\n\n## [Unreleased]\n`,
-);
-console.log('reset       CHANGELOG.md');
-
-// Delete the template-only files last: the README step above still reads templates/.
-for (const path of TEMPLATE_ONLY_PATHS) {
-  if (!existsSync(path)) continue;
-  rmSync(path, { recursive: true, force: true });
-  console.log(`deleted     ${path}`);
-  // Remove parent folders the deletion left empty, such as .claude/skills and .claude.
-  for (let parent = dirname(path); parent !== '.' && existsSync(parent); parent = dirname(parent)) {
-    if (readdirSync(parent).length > 0) break;
-    rmdirSync(parent);
-    console.log(`deleted     ${parent}/`);
-  }
 }
 
 console.log(`

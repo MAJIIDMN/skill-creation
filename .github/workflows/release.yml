@@ -3,7 +3,7 @@ name: Release
 # Runs when a version tag is pushed: `npm version patch && git push --follow-tags`.
 # - Always creates a GitHub Release.
 # - Publishes to npm only when the repo variable NPM_PUBLISH is "true"
-#   and the NPM_TOKEN secret is set.
+#   and the NPM_TOKEN secret is set (see docs/06-publish-npm.md).
 
 on:
   push:

@@ -55,7 +55,7 @@ if (values.json) {
     for (const message of result.warnings) console.log(`    warning  ${message}`);
     for (const message of result.notes) console.log(`    note     ${message}`);
   }
-  if (results.length === 0) console.log('No skills found. Add a skill folder with a SKILL.md under skills/.');
+  if (results.length === 0) console.log('No skills found. Create one with: npm run new -- skill-name');
   console.log(`\n${results.length} skill(s) checked: ${errorCount} error(s), ${warningCount} warning(s).`);
   if (values.strict && errorCount === 0 && warningCount > 0) {
     console.log('--strict mode: warnings count as failures.');

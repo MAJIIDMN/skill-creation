@@ -47,31 +47,6 @@ export const LIMITS = {
 };
 
 export const NAME_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-
-// The package name of the template itself. Every other repository is a skill repository.
-export const TEMPLATE_PACKAGE = 'skill-creation';
-
-// Files that exist only to build skills inside the template: guides, scaffolding, the
-// authoring helper skill, and the template's own agent instructions and tooling tests. A skill repository made
-// from the template must not contain them; `npm run setup` deletes them, and validateRepo
-// reports any that remain.
-export const TEMPLATE_ONLY_PATHS = [
-  'docs',
-  'templates',
-  'AGENTS.md',
-  'CONTRIBUTING.md',
-  '.claude/CLAUDE.md',
-  '.claude/skills/authoring-skills',
-  'skills/creating-skills',
-  'scripts/new-skill.mjs',
-  'scripts/setup.mjs',
-  'scripts/link.mjs',
-  'scripts/lib/template.mjs',
-  'test/tooling.test.mjs',
-];
-
-// package.json scripts that call the template-only files above.
-export const TEMPLATE_ONLY_SCRIPTS = ['new', 'link', 'unlink', 'setup'];
 const RESERVED_WORDS = ['anthropic', 'claude'];
 
 /** Returns the problems with a skill name (empty when valid). */
@@ -266,7 +241,7 @@ export function validateSkill(dir) {
   // evals
   const evalsFile = join(root, 'evals', 'evals.json');
   if (!existsSync(evalsFile)) {
-    notes.push('No evals/evals.json yet; add at least 3 test scenarios.');
+    notes.push('No evals/evals.json yet; add at least 3 test scenarios (see docs/04-testing-and-evaluation.md).');
   } else {
     try {
       const evals = JSON.parse(readFileSync(evalsFile, 'utf8'));
@@ -342,18 +317,6 @@ export function validateRepo(root) {
       errors.push('marketplace.json: `name`, `owner.name`, and a `plugins` array are required.');
     } else if (plugin && !marketplace.plugins.some((entry) => entry.name === plugin.name)) {
       errors.push(`marketplace.json: no plugin entry named \`${plugin.name}\` (it must match plugin.json).`);
-    }
-  }
-  if (pkg && pkg.name !== TEMPLATE_PACKAGE) {
-    const leftovers = TEMPLATE_ONLY_PATHS.filter((path) => existsSync(join(root, path)));
-    if (leftovers.length > 0) {
-      errors.push(
-        `Template-only files are still present: ${leftovers.join(', ')}. Delete them; they belong to the skill-creation template, not to a skill repository.`,
-      );
-    }
-    const scripts = TEMPLATE_ONLY_SCRIPTS.filter((name) => pkg.scripts?.[name]);
-    if (scripts.length > 0) {
-      errors.push(`package.json still has template-only scripts: ${scripts.join(', ')}. Remove them.`);
     }
   }
   return errors;

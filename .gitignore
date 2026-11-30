@@ -5,7 +5,7 @@ node_modules/
 .env
 .env.*
 
-# Skill evaluation results
+# Skill evaluation results (see docs/04-testing-and-evaluation.md)
 *-workspace/
 
 # Local Claude Code settings

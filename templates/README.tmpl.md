@@ -33,12 +33,12 @@ npx {{NPM_NAME}} -g     # into ~/.claude/skills
 
 ```bash
 npm install
+npm run new -- skill-name     # create a new skill
 npm run check                 # validation + tests
+npm run link                  # install locally to try it
 ```
 
-Each skill is a folder in `skills/` with a `SKILL.md`. Scaffold new skills in the
-[skill-creation](https://github.com/MAJIIDMN/skill-creation) template (`npm run new`), then
-copy only the finished skill folder here.
+Full guides are in the [docs/](docs/) folder.
 
 ## License
 

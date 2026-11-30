@@ -33,14 +33,6 @@ Published skills live in `skills/<name>/`. This skill itself is a repo helper an
 6. **Report.** Tell the user what was created and how to try it (`npm run link`, then a new
    session). Do not commit, tag, or publish unless asked.
 
-## Building a separate skill repository
-
-When the skills go into their own repository instead of this one, copy the skill folders and
-the runtime files only. Run `npm run setup -- --name <name> --owner <owner> --readme` in the
-new repository: it deletes the template-only files listed in `TEMPLATE_ONLY_PATHS`
-(`scripts/lib/skill.mjs`), such as `docs/`, `templates/`, `AGENTS.md` and this helper skill. Never commit those files to a skill repository; `npm run check` fails while
-they remain.
-
 ## Writing rules
 
 - **Description**: third person, states what the skill does and when to use it, includes the
