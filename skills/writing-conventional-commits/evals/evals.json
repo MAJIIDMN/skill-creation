@@ -1,0 +1,34 @@
+{
+  "skill_name": "writing-conventional-commits",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I staged a change that adds a --dry-run flag to our deploy CLI. Write the commit message.",
+      "expected_output": "A single Conventional Commits message of type feat describing the new flag.",
+      "assertions": [
+        "The header starts with feat, with or without a scope, followed by a colon and a space",
+        "The subject is in imperative mood and starts with a lower case letter",
+        "The header is 72 characters or fewer and has no trailing period"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "commit msg pls: fixed the thing where dates showed in the wrong timezone on the reports page",
+      "expected_output": "A fix commit message that names the timezone bug in the reports page.",
+      "assertions": [
+        "The header starts with fix",
+        "The message mentions dates or timezone",
+        "The message does not use past tense in the subject (no 'fixed')"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We removed the deprecated /v1/users endpoint. Clients must move to /v2/users. Give me the commit message.",
+      "expected_output": "A commit message that marks the change as breaking.",
+      "assertions": [
+        "The header has ! before the colon or the message has a BREAKING CHANGE: footer",
+        "The message tells clients to use /v2/users"
+      ]
+    }
+  ]
+}
