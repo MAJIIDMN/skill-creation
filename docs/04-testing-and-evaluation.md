@@ -37,8 +37,8 @@ claude plugin validate .                 # plugin and marketplace manifests
 npx skills add . --list                  # skills the skills CLI discovers
 ```
 
-Scripts inside a skill should have their own tests in the `test/` folder, written with
-`node:test`: run the script with `execFileSync` and assert on its output and exit code.
+Scripts inside a skill should have their own tests in the `test/` folder. See
+`test/validate.test.mjs` for an example that tests `check-message.mjs`.
 
 ## Trigger testing
 

@@ -31,37 +31,20 @@ If you use this repo as a template for a new skill collection, replace its ident
 npm run setup -- --name my-skills --owner github-user --author "Your Name" --readme
 ```
 
-Setup also deletes the files that only serve the template (`docs/`, `templates/`, `AGENTS.md`,
-`CONTRIBUTING.md`, the authoring helper skill, and the scaffolding scripts) so the new
-repository ships only its skills and the tooling to validate and release them, and it resets
-`CHANGELOG.md`. `npm run check` fails in a skill repository that still contains any of them;
-the full list is `TEMPLATE_ONLY_PATHS` in `scripts/lib/skill.mjs`.
-
 In Claude Code, you can simply ask "create a skill for X" inside this repo. The helper skill
 `authoring-skills` in `.claude/skills/` guides the agent through the workflow above.
 
-## What the template contains
-
-It holds only what is needed to make skills:
-
-- `skills/creating-skills/`: a published skill that guides any agent through creating any skill
-  the user wants, in any project. It bundles a scaffold script and a dependency-free validator.
-- `.claude/skills/authoring-skills/`: the helper skill for creating skills inside this repo
-  with `npm run new`
-- `templates/basic/` and `templates/full/`: the skill templates `npm run new` copies
-
-Every skill you create lands in `skills/` next to `creating-skills`; `npm run setup` removes
-`creating-skills` from a new collection along with the other template files.
-
-### Installing the creating-skills skill
+## Installing skills from this repo
 
 ```bash
-npx skills add MAJIIDMN/skill-creation      # any agent that supports Agent Skills
-npx skill-creation -g                       # npm, into ~/.claude/skills (after npm publish)
+# Any agent that supports Agent Skills
+npx skills add MAJIIDMN/skill-creation
+
+# Claude Code, as a plugin (one step, Claude Code 2.1.275+)
+/plugin install skill-creation --marketplace MAJIIDMN/skill-creation
 ```
 
-Then ask any agent "create a skill that ...". Other install methods are in
-[Installation and usage](docs/07-installation-and-usage.md).
+Other methods are in [Installation and usage](docs/07-installation-and-usage.md).
 
 ## Commands
 
@@ -69,7 +52,7 @@ Then ask any agent "create a skill that ...". Other install methods are in
 | --- | --- |
 | `npm run new -- <name> [--template basic\|full]` | Creates a new skill in `skills/<name>/` |
 | `npm run validate [-- path] [-- --strict]` | Checks skills against the specification and best practices |
-| `npm test` | Runs the validator, template, and setup tests |
+| `npm test` | Runs the validator, template, and example script tests |
 | `npm run check` | Strict validation + tests (used by CI and before publishing) |
 | `npm run link` / `npm run unlink` | Installs or removes the skills in `~/.claude/skills` through symlinks |
 | `npm run setup -- --name ... --owner ...` | Replaces the name, owner, and URLs in every manifest |
@@ -79,14 +62,15 @@ Then ask any agent "create a skill that ...". Other install methods are in
 
 ```
 .
-├── skills/                      # Your published skills, one folder each (starts empty)
+├── skills/                      # Published skills, one folder each
+│   └── writing-conventional-commits/   # Full example: SKILL.md, references, scripts, evals
 ├── templates/
 │   ├── basic/                   # SKILL.md only
 │   ├── full/                    # SKILL.md + references/ + scripts/ + assets/ + evals/
 │   └── README.tmpl.md           # README for a skill collection (used by `setup --readme`)
 ├── scripts/                     # Node tooling: new, validate, link, setup, sync-version
 ├── bin/install.mjs              # Installer behind `npx <package>`
-├── test/                        # skills.test.mjs (kept by setup) + tooling.test.mjs (template only)
+├── test/                        # Tests (node:test)
 ├── docs/                        # Full guides
 ├── .claude/skills/authoring-skills/    # Helper skill for this repo (not published)
 ├── .claude-plugin/              # plugin.json + marketplace.json for Claude Code

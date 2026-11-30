@@ -74,7 +74,7 @@ git push -u origin main
 ```
 
 Use the Conventional Commits format (`feat:`, `fix:`, `docs:`) so automatic release notes stay
-tidy.
+tidy. The example skill `writing-conventional-commits` in this repo can help.
 
 After the push, the **CI** workflow (`.github/workflows/ci.yml`) runs automatically: strict
 validation, tests, and a package contents check. See the result in the **Actions** tab.
